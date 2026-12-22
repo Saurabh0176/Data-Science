@@ -1,0 +1,106 @@
+CREATE DATABASE TEST2;
+
+USE TEST2;
+
+CREATE TABLE employee (
+    id INT,
+    name VARCHAR(50),
+    department VARCHAR(20),
+    salary INT,
+    city VARCHAR(20)
+);
+
+INSERT INTO employee VALUES
+(1, 'Rahul', 'Sales', 30000, 'Mumbai'),
+(2, 'Priya', 'HR', 40000, 'Delhi'),
+(3, 'Amit', 'IT', 60000, 'Pune'),
+(4, 'Neha', 'Sales', 35000, 'Mumbai'),
+(5, 'Rohan', 'IT', 55000, 'Delhi'),
+(6, 'Sneha', 'HR', 45000, 'Pune'),
+(7, 'Vikas', 'Finance', 50000, 'Bangalore'),
+(8, 'Anjali', 'Marketing', 42000, 'Chennai'),
+(9, 'Karan', 'IT', 65000, 'Hyderabad'),
+(10, 'Pooja', 'Sales', 38000, 'Mumbai'),
+(11, 'Arjun', 'HR', 47000, 'Delhi'),
+(12, 'Meera', 'Finance', 52000, 'Pune'),
+(13, 'Suresh', 'IT', 70000, 'Bangalore'),
+(14, 'Kavita', 'Marketing', 43000, 'Chennai'),
+(15, 'Manoj', 'Sales', 36000, 'Hyderabad'),
+(16, 'Ritika', 'HR', 48000, 'Mumbai'),
+(17, 'Deepak', 'Finance', 54000, 'Delhi'),
+(18, 'Nisha', 'IT', 62000, 'Pune'),
+(19, 'Sanjay', 'Marketing', 41000, 'Bangalore'),
+(20, 'Aarti', 'Sales', 39000, 'Chennai'),
+(21, 'Vivek', 'IT', 68000, 'Hyderabad'),
+(22, 'Shreya', 'HR', 46000, 'Mumbai'),
+(23, 'Gaurav', 'Finance', 56000, 'Delhi'),
+(24, 'Komal', 'Marketing', 44000, 'Pune'),
+(25, 'Akash', 'IT', 72000, 'Bangalore'),
+(26, 'Divya', 'Sales', 37000, 'Chennai'),
+(27, 'Nitin', 'Finance', 58000, 'Hyderabad'),
+(28, 'Isha', 'HR', 49000, 'Mumbai'),
+(29, 'Yash', 'IT', 75000, 'Delhi'),
+(30, 'Tanvi', 'Marketing', 45000, 'Pune');
+
+
+-- AGGREGATION: SUM, AVG, MIN, MAX, COUNT
+SELECT SUM(SALARY) AS SALARY FROM EMPLOYEE;    -- 1502000
+SELECT AVG(SALARY) AS AVG_SALARY FROM EMPLOYEE;   -- 50066.6667
+SELECT MIN(SALARY) FROM EMPLOYEE;     -- 30000
+SELECT MAX(SALARY) FROM EMPLOYEE;     -- 75000 
+SELECT COUNT(SALARY) FROM EMPLOYEE;    -- FINDS COUNT AND DOEST NOT COUNT NULL ENTRY   -- 30
+SELECT COUNT(*) FROM EMPLOYEE;   -- FINDS COUNT BUT ALSO INCLUDE NULL ENTRIES    --30
+
+
+-- STRING FUNCTIONS: UPPER, LOWER, LEN, CONCATENATE
+SELECT NAME, UPPER(NAME) AS CAPTIAL FROM EMPLOYEE;
+SELECT NAME, LOWER(NAME) AS SMALL FROM EMPLOYEE;
+SELECT NAME, LENGTH(NAME) AS LEN FROM EMPLOYEE;
+SELECT CONCAT(NAME,'-',CITY) AS COMBINE FROM EMPLOYEE;
+
+-- COMPARISION OPERATOR: =,!=,>,<,BETWEEN,IN,LIKE
+SELECT * FROM employee;
+SELECT * FROM employee
+WHERE CITY = 'PUNE';
+SELECT * FROM employee
+WHERE CITY != 'PUNE';
+SELECT * FROM employee
+WHERE SALARY > 50000;
+SELECT * FROM employee
+WHERE SALARY < 50000;
+SELECT * FROM employee
+WHERE SALARY BETWEEN 50000 AND 60000;
+SELECT * FROM EMPLOYEE
+WHERE CITY IN ('PUNE','MUMBAI');
+SELECT * FROM EMPLOYEE
+WHERE NAME LIKE 'A%';   -- A% MEANS STARTING WITH A
+SELECT * FROM EMPLOYEE
+WHERE NAME LIKE '%A';    -- %A MEANS ENDING WITH A
+
+
+-- LOGICAL OPERATOR: AND, OR
+SELECT * FROM employee
+WHERE DEPARTMENT = 'IT' AND SALARY > 50000;
+SELECT * FROM EMPLOYEE
+WHERE DEPARTMENT = 'IT' OR SALARY > 70000;
+
+-- GROUP BY FUNCTION
+SELECT DEPARTMENT, count(*) AS EMP_COUNT
+FROM EMPLOYEE
+GROUP BY DEPARTMENT;
+
+SELECT DEPARTMENT,CITY,COUNT(*) 
+FROM EMPLOYEE
+GROUP BY DEPARTMENT, CITY;
+
+SELECT CITY ,AVG(SALARY)
+FROM EMPLOYEE
+GROUP BY CITY
+HAVING AVG(SALARY) >= 50000;    -- HAVING IS USED FOR FILTERING THE DATA IN GROUP BY FUNCTION
+
+-- FIND THE 2ND HIGHEST SALARY
+-- ORDER BY, LIMIT, OFFSET
+SELECT * FROM EMPLOYEE
+ORDER BY SALARY DESC
+LIMIT 1
+OFFSET 1;
