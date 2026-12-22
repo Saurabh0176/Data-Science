@@ -8,4 +8,5 @@ seaborn
 kagglehub
 scikit-learn
 flask
+gunicorn
 
