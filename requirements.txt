@@ -7,3 +7,5 @@ matplotlib
 seaborn
 kagglehub
 scikit-learn
+flask
+
